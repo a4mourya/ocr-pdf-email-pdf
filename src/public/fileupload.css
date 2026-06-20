@@ -1,0 +1,78 @@
+.upload-container {
+    position: relative;
+}
+
+.card {
+    background-color: #fff;
+    padding: 10px 10px !important;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    border: none !important;
+}
+
+.card-body {
+    padding: 5px 10px !important;
+}
+
+.top-heading {
+    color: var(--text-black-color);
+    font-size: 20px !important;
+    font-weight: 500 !important;
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 15px;
+    color: var(--text-black-color);
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="file"] {
+    width: 100%;
+    padding: 5px 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.btn-upload {
+    display: block;
+    width: 100%;
+    height: 40px;
+    max-width: 125px;
+    border-radius: 4px;
+    outline: none;
+    border: none;
+    background-image: linear-gradient(to right, #04aa6d, #1ec789, #04aa6d);
+    background-size: 200%;
+    font-size: 15px;
+    line-height: 24px;
+    padding: 8px 10px;
+    color: #ffffff;
+    font-weight: 500;
+    margin: 1.85rem 0rem 0;
+    cursor: pointer;
+    transition: .5s;
+}
+
+.btn-upload:hover {
+    background-position: right;
+}
+
+.success-message {
+    color: green;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.select_option{
+width: 100%;
+    padding: 5px 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}

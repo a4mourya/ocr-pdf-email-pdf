@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/fileupload.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.7/css/bootstrap.min.css">
+
+  <title><%= title %></title>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="upload-container">
+        <!-- Success message example -->
+        <% if (success) { %> 
+        <p class="success-message">
+          <%= success %>
+        </p>
+         <% } %>
+
+         <% if (error) { %> 
+        <p class="text-danger">
+          <%= error %>
+        </p>
+         <% } %>
+        <h1 class="top-heading">Upload a PDF/Image and download the extracted data as JSON</h1>
+
+        <form action="/fileupload" method="post" enctype="multipart/form-data">
+          <div class="row align-items-center">
+            <div class="col-md-3">
+              <div>
+                <label for="filename">Invoice Company</label>
+                <select id="select_option" class="select_option" name="filename">
+                  <option value="1">Mawai Invoice</option>
+                </select>
+              </div>
+            </div>
+               <div class="col-md-3">
+              <div>
+                <label for="filename">File Type</label>
+                <select id="fileKind" class="select_option" name="fileKind">
+                  <option value="pdf">PDF</option>
+                     <option value="image">Image</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div>
+                <label for="fileupload">Select PDF/Image File</label>
+                <input type="file" name="fileupload" id="fileupload" required>
+              </div>
+            </div>
+            <div class="col-md-2">
+             <button type="submit" class="btn-upload">Upload</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+
+ const kind = document.getElementById('fileKind');
+  const file = document.getElementById('fileupload');
+  function updateAccept() {
+    file.value = ''; // reset any chosen file
+    file.accept = kind.value === 'pdf' ? '.pdf' : 'image/*';
+  }
+  kind.addEventListener('change', updateAccept);
+  updateAccept();
+
+
+
+  (function () {
+    var dl = "<%- (dl || '').replace(/"/g, '&quot;') %>";
+    if (!dl) return;
+
+    // 1) reset the form after redirect
+    var form = document.getElementById('uploadForm');
+    if (form) form.reset();
+
+    // 2) trigger the download of the file that your controller saved
+    var a = document.createElement('a');
+    a.href = dl;         // e.g. "/invoice_txt_exports/invoice_2025-08-23-12-30-00.txt"
+    a.download = '';     // let the server filename be used
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    // 3) clean the URL so refresh doesn't re-download
+    if (history.replaceState) {
+      var url = new URL(window.location.href);
+      url.searchParams.delete('dl');
+      history.replaceState({}, '', url.pathname + (url.search ? '?' + url.searchParams.toString() : ''));
+    }
+  })();
+</script>
+</body>
+
+</html>
+

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+</head>
+
+<body>
+  <img class="wave" src="images/wave.png" alt="">
+  <div class="container">
+    <div class="img">
+      <img src="images/bg.svg">
+    </div>
+    <div class="login-content">
+      <form method="post" action="/">
+        <div class="errors">
+          <% if (errors && errors.length) { %>
+          <ul style="color:red;">
+            <% errors.forEach(e => { %>
+            <li><%= e.msg %></li>
+            <% }) %>
+          </ul>
+          <% } %>
+        </div>
+
+        <img src="images/avatar.svg">
+        <h2 class="title">Log In</h2>
+        <div class="input-div one">
+          <div class="i">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="div">
+            <lable class="lable-txt">Company Code</lable>
+            <input type="text" name="comp_code" value="<%= old.comp_code || '' %>" class="input">
+          </div>
+        </div>
+
+        <div class="input-div one">
+          <div class="i">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="div">
+            <lable class="lable-txt">Username</lable>
+            <input type="text" name="username" value="<%= old.username || '' %>" class="input">
+          </div>
+        </div>
+
+        <div class="input-div pass">
+          <div class="i">
+            <i class="fas fa-lock"></i>
+          </div>
+          <div class="div">
+            <lable class="lable-txt">Password</lable>
+            <input type="password" name="password" class="input">
+          </div>
+        </div>
+
+        <button type="submit" class="login-btn">Log In</button>
+        <span class="orr">OR</span>
+        <a href="/register" class="reg-btn login-btn reg-btn">Register Now</a>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const inputs = document.querySelectorAll(".input");
+
+    function addcl() {
+      let parent = this.parentNode.parentNode;
+      parent.classList.add("focus");
+    }
+
+    function remcl() {
+      let parent = this.parentNode.parentNode;
+      if (this.value == "") {
+        parent.classList.remove("focus");
+      }
+    }
+
+    inputs.forEach(input => {
+      if (input.value) {
+        addcl.call(input);
+      } else {
+        input.addEventListener("focus", addcl);
+        input.addEventListener("blur", remcl);
+      }
+      
+    });
+  </script>
+</body>
+
+</html>

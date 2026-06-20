@@ -1,0 +1,23 @@
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+/* Main content area */
+.main-content {
+  margin-left: 220px;
+  padding: 30px;
+  flex-grow: 1;
+  background-color: #f4f4f4;
+  min-height: 100vh;
+}
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  color: #777;
+}
